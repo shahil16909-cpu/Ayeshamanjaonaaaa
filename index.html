@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ayesha 💖 - Our Fun Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Indie+Flower&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Neue', cursive;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffebee, #f3e5f5);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 60px 20px;
+            position: relative;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Page 1 - Welcome */
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 80vh;
+        }
+        
+        .title {
+            font-family: 'Indie Flower', cursive;
+            font-size: 4rem;
+            color: #ff4081;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px #ffccdc;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #7b1fa2;
+            margin-bottom: 40px;
+            max-width: 800px;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 20px;
+            border: 3px dotted #ff4081;
+        }
+        
+        .start-btn {
+            background: linear-gradient(45deg, #ff9800, #ffeb3b);
+            color: #7b1fa2;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 0 #ff9800;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 0 #ff9800;
+        }
+        
+        /* Floating Stuff Animation */
+        .floating-stuff {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .float-item {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.7;
+            animation: floatUp 15s linear infinite;
+        }
+        
+        /* Page 2 - Thank You */
+        .thank-you-page {
+            text-align: center;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto 50px;
+            position: relative;
+            overflow: hidden;
+            border: 5px solid #ffccdc;
+        }
+        
+        .message-box:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: repeating-linear-gradient(90deg, #ff4081, #ff4081 10px, #ffeb3b 10px, #ffeb3b 20px);
+        }
+        
+        .message-title {
+            color: #ff4081;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-family: 'Indie Flower', cursive;
+        }
+        
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .highlight {
+            color: #7b1fa2;
+            font-weight: bold;
+            background: #ffeb3b;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        
+        /* Drawing Canvas */
+        .drawing-container {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 4px dashed #ff4081;
+        }
+        
+        .draw-title {
+            color: #ff4081;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-family: 'Indie Flower', cursive;
+        }
+        
+        #drawingCanvas {
+            width: 100%;
+            height: 300px;
+            border: 4px dotted #ff9800;
+            border-radius: 15px;
+            background: #fff9fb;
+            cursor: crosshair;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .draw-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .draw-btn {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            min-width: 80px;
+        }
+        
+        .next-btn {
+            background: linear-gradient(45deg, #ff4081, #ff9800);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+        
+        /* Page 3 - Sorry */
+        .sorry-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .sorry-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .sorry-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            width: 280px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 4px solid #ff9800;
+        }
+        
+        .sorry-icon {
+            font-size: 2.5rem;
+            color: #ff4081;
+            margin-bottom: 15px;
+        }
+        
+        .sorry-title {
+            color: #ff4081;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            font-family: 'Indie Flower', cursive;
+        }
+        
+        .sorry-text {
+            color: #666;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        
+        /* Memory Game */
+        .memory-game {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 4px solid #7b1fa2;
+        }
+        
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .memory-card {
+            height: 90px;
+            background: linear-gradient(45deg, #ff4081, #ff9800);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .memory-card.flipped {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+        
+        /* Page 4 - Friendship */
+        .friendship-page {
+            text-align: center;
+        }
+        
+        .friendship-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .friendship-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 4px solid #ffeb3b;
+        }
+        
+        .friendship-icon {
+            font-size: 3rem;
+            color: #ff4081;
+            margin-bottom: 15px;
+        }
+        
+        .friendship-title {
+            color: #ff4081;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            font-family: 'Indie Flower', cursive;
+        }
+        
+        /* Friendship Meter */
+        .friendship-meter-container {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 4px solid #ff4081;
+        }
+        
+        .meter {
+            width: 100%;
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #ff9800;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4081, #ff9800);
+            border-radius: 20px;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+        
+        .meter-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #7b1fa2;
+        }
+        
+        .slider-container {
+            margin: 20px 0;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 20px;
+            -webkit-appearance: none;
+            background: #ffccdc;
+            border-radius: 10px;
+            outline: none;
+            border: 3px solid #ff4081;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ffeb3b;
+            cursor: pointer;
+            border: 4px solid #ff9800;
+        }
+        
+        /* Page 5 - Cake Ceremony */
+        .cake-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .cake-container {
+            position: relative;
+            margin: 30px 0;
+            width: 300px;
+            height: 250px;
+        }
+        
+        .cake {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .cake-layer {
+            position: absolute;
+            border-radius: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 3px solid white;
+        }
+        
+        .layer-bottom {
+            width: 220px;
+            height: 70px;
+            background: linear-gradient(45deg, #ffccdc, #ff8fab);
+            bottom: 0;
+            z-index: 1;
+        }
+        
+        .layer-middle {
+            width: 180px;
+            height: 60px;
+            background: linear-gradient(45deg, #ffb3c6, #ff758f);
+            bottom: 60px;
+            z-index: 2;
+        }
+        
+        .layer-top {
+            width: 140px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff8fab, #ff477e);
+            bottom: 110px;
+            z-index: 3;
+        }
+        
+        .candle {
+            position: absolute;
+            width: 12px;
+            height: 40px;
+            background: #ffeb3b;
+            border-radius: 5px;
+            bottom: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            border: 2px solid #ff9800;
+        }
+        
+        .flame {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: #ff9800;
+            border-radius: 50% 50% 20% 20%;
+            bottom: 190px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+        
+        /* Cake Knife */
+        .cake-knife {
+            position: absolute;
+            width: 180px;
+            height: 20px;
+            background: linear-gradient(90deg, #ccc, #fff, #ccc);
+            border-radius: 8px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            z-index: 10;
+            cursor: grab;
+            transition: all 0.3s ease;
+        }
+        
+        .knife-handle {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #ff4081;
+            border-radius: 50%;
+            right: -20px;
+            top: -10px;
+            border: 3px solid #ffeb3b;
+        }
+        
+        .cake-cut-line {
+            position: absolute;
+            width: 6px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.8);
+            left: 50%;
+            top: 10px;
+            transform: translateX(-50%);
+            z-index: 6;
+            display: none;
+        }
+        
+        .cake-message {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 700px;
+            margin: 30px auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 4px solid #ffccdc;
+        }
+        
+        /* Page 6 - Final Message */
+        .final-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .final-message {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 5px solid #ffccdc;
+        }
+        
+        .final-title {
+            color: #ff4081;
+            font-size: 3rem;
+            margin-bottom: 25px;
+            font-family: 'Indie Flower', cursive;
+        }
+        
+        .final-text {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fff9fb;
+            border-radius: 15px;
+        }
+        
+        .sticker-book {
+            width: 280px;
+            height: 280px;
+            margin: 25px auto;
+            background: linear-gradient(45deg, #ffccdc, #ff8fab);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .sticker {
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .sticker:hover {
+            transform: scale(1.2);
+        }
+        
+        .restart-btn {
+            background: linear-gradient(45deg, #ff4081, #ff9800);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+        
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        
+        .dot {
+            width: 16px;
+            height: 16px;
+            background: #ffccdc;
+            border-radius: 50%;
+            margin: 18px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ff4081;
+        }
+        
+        .dot.active {
+            background: #ff4081;
+            transform: scale(1.2);
+        }
+        
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .music-btn:hover {
+            background: #d81b60;
+            transform: scale(1.1);
+        }
+        
+        /* Animations */
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { 
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .title { font-size: 3rem; }
+            .subtitle { font-size: 1.2rem; }
+            .message-title { font-size: 2.2rem; }
+            .message-text { font-size: 1.1rem; }
+            .final-title { font-size: 2.5rem; }
+            .final-text { font-size: 1.2rem; }
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .cake-container {
+                width: 250px;
+                height: 220px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1rem; }
+            .message-box, .final-message { padding: 25px; }
+            .memory-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Button -->
+    <button class="music-btn" id="musicBtn">
+        <i class="fas fa-music"></i>
+    </button>
+    
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="dot active" data-page="1"></div>
+        <div class="dot" data-page="2"></div>
+        <div class="dot" data-page="3"></div>
+        <div class="dot" data-page="4"></div>
+        <div class="dot" data-page="5"></div>
+        <div class="dot" data-page="6"></div>
+    </div>
+
+    <!-- Floating Stuff -->
+    <div class="floating-stuff" id="floatingContainer"></div>
+
+    <!-- Page 1: Welcome -->
+    <section class="page active" id="page1">
+        <div class="container welcome-container">
+            <h1 class="title">Hey Ayesha! 🤗</h1>
+            <p class="subtitle">I made this fun website just for you! Like how we used to make drawings and play games when we were kids! Wanna see what's inside?</p>
+            <button class="start-btn" id="startBtn">
+                Let's Play! 🎮
+            </button>
+            <p style="margin-top: 20px; color: #ff4081; font-style: italic;">
+                <i class="fas fa-music"></i> Click the music button for fun tunes!
+     </p>
+        </div>
+    </section>
+
+    <!-- Page 2: Thank You with Drawing -->
+    <section class="page" id="page2">
+        <div class="container thank-you-page">
+            <div class="message-box">
+                <h2 class="message-title">You're Awesome Ayesha! 😊</h2>
+                <p class="message-text">
+                    Hey Ayesha, I just wanted to say THANK YOU for being so cool in 2025! 
+                    You were like the best friend ever! 🤗
+                </p>
+                <p class="message-text">
+                    You always <span class="highlight">listen to my silly stories</span>, 
+                    <span class="highlight">understand when I'm being a kid</span>, and 
+                    <span class="highlight">still talk to me even when I'm annoying</span>!
+                </p>
+                <p class="message-text">
+                    It's really fun talking to you! You make boring days fun! 
+                    Like having ice cream on a hot day! 🍦
+                </p>
+            </div>
+            
+            <!-- Drawing Section -->
+            <div class="drawing-container">
+                <h3 class="draw-title">Let's Draw Something Fun! 🎨</h3>
+                <canvas id="drawingCanvas"></canvas>
+                <div class="draw-controls">
+                    <button class="draw-btn" data-color="#ff4081">Pink</button>
+                    <button class="draw-btn" data-color="#ff9800">Orange</button>
+                    <button class="draw-btn" data-color="#ffeb3b" style="color: #333;">Yellow</button>
+                    <button class="draw-btn" data-color="#4CAF50">Green</button>
+                    <button class="draw-btn" id="clearCanvas">Clear</button>
+                    <button class="draw-btn" id="bigBrush">Big</button>
+                    <button class="draw-btn" id="smallBrush">Small</button>
+                </div>
+            </div>
+            
+            <button class="next-btn" id="nextBtn2">
+                Next Page!
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 3: Sorry with Memory Game -->
+    <section class="page" id="page3">
+        <div class="container sorry-page">
+            <h2 class="message-title">Oopsie! My Bad! 🙈</h2>
+            <p class="subtitle">Sometimes I act like a little kid... sorry about that!</p>
+            
+            <div class="sorry-container">
+                <div class="sorry-card">
+                    <div class="sorry-icon">
+                        <i class="fas fa-angry"></i>
+                    </div>
+                    <h3 class="sorry-title">For Being Grumpy</h3>
+                    <p class="sorry-text">
+                        Sorry for getting all grumpy sometimes over tiny things.
+                    </p>
+                </div>
+                
+                <div class="sorry-card">
+                    <div class="sorry-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h3 class="sorry-title">For Talking Too Much</h3>
+                    <p class="sorry-text">
+                        I talk a lot, right? Sorry if it gets too much sometimes!
+                    </p>
+                </div>
+                
+                <div class="sorry-card">
+                    <div class="sorry-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3 class="sorry-title">For Being Childish</h3>
+                    <p class="sorry-text">
+                        Yeah, I'm still like a kid sometimes! I get excited about small things!
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Memory Game -->
+            <div class="memory-game">
+                <h3 class="draw-title">Memory Matching Game! 🧠</h3>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <p id="gameStatus" style="margin: 15px 0; font-weight: bold; color: #ff4081;">Find all matching pairs! 🎯</p>
+                <button class="draw-btn" id="resetGame" style="background: #ff4081; padding: 10px 25px;">
+                    Play Again!
+                </button>
+            </div>
+            
+            <button class="next-btn" id="nextBtn3">
+                More Fun Stuff!
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 4: Friendship -->
+    <section class="page" id="page4">
+        <div class="container friendship-page">
+            <h2 class="message-title">You're My Best Buddy! 👫</h2>
+            <p class="subtitle">This is why talking to you is so much fun!</p>
+            
+            <div class="friendship-container">
+                <div class="friendship-card">
+                    <div class="friendship-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="friendship-title">I Tell You Everything!</h3>
+                    <p class="sorry-text">
+                        I can't keep secrets from you! I tell you all my silly thoughts.
+                    </p>
+                </div>
+                
+                <div class="friendship-card">
+                    <div class="friendship-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3 class="friendship-title">You Make Me Happy!</h3>
+                    <p class="sorry-text">
+                        Just knowing you're there makes everything better!
+                    </p>
+                </div>
+                
+                <div class="friendship-card">
+                    <div class="friendship-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h3 class="friendship-title">I'll Always Wait!</h3>
+                    <p class="sorry-text">
+                        Even if you're busy or mad at me, I'll wait!
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Friendship Meter -->
+            <div class="friendship-meter-container">
+                <h3 class="draw-title">Our Friendship Level! 📊</h3>
+                <div class="meter">
+                    <div class="meter-fill" id="meterFill"></div>
+                    <div class="meter-value" id="meterValue">0%</div>
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="0" class="slider" id="friendshipSlider">
+                </div>
+                
+                <p id="friendshipMessage" style="color: #ff4081; font-size: 1.3rem; margin-top: 15px; font-weight: bold;">
+                    Best Buddies Forever! 👫
+                </p>
+            </div>
+            
+            <button class="next-btn" id="nextBtn4">
+                Cake Time! 🎂
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 5: Cake Ceremony -->
+    <section class="page" id="page5">
+        <div class="container cake-page">
+            <h2 class="message-title">Let's Start 2026 Together! 🎉</h2>
+            <p class="subtitle">A fun cake cutting game for our new year!</p>
+            
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-layer layer-bottom"></div>
+                    <div class="cake-layer layer-middle"></div>
+                    <div class="cake-layer layer-top"></div>
+                    <div class="candle"></div>
+                    <div class="flame" id="flame"></div>
+                    <div class="cake-cut-line" id="cakeCutLine"></div>
+                </div>
+                <!-- Cake Knife -->
+                <div class="cake-knife" id="cakeKnife">
+                    <div class="knife-handle"></div>
+                </div>
+            </div>
+            
+            <div class="cake-message">
+                <p class="message-text">
+                    Ayesha, let's make 2026 super fun together! 
+                    More laughs, more games, more silly talks! 
+                </p>
+                <p class="message-text">
+                    Cutting this cake is like starting a new adventure! 
+                    Let's make it the best year ever! 🚀
+                </p>
+                <p style="color: #ff4081; margin-top: 15px;">
+                    Drag the knife to cut the cake! 🍴
+                </p>
+            </div>
+            
+            <button class="next-btn" id="nextBtn5">
+                Last Page!
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 6: Final Message -->
+    <section class="page" id="page6">
+        <div class="container final-page">
+            <div class="final-message">
+                <h2 class="final-title">My Promise to You! 🤝</h2>
+                <p class="final-text">
+                    Ayesha, you're the best friend ever! 
+                    I know I can be like a little kid sometimes.
+                    But I promise I'll try to be less annoying! 😅
+                </p>
+                <p class="final-text">
+                    Thank you for 2025 - for all the fun talks and laughs! 
+                    And for 2026 - let's make it even more awesome!
+                </p>
+                <p class="final-text">
+                    No matter what, I'll always be here to talk! 
+                    Because talking to you is the most fun thing! 🎉
+                </p>
+                
+                <!-- Sticker Book -->
+                <div class="sticker-book">
+                    <div class="sticker">😊</div>
+                    <div class="sticker">🎮</div>
+                    <div class="sticker">🍦</div>
+                    <div class="sticker">🎨</div>
+                    <div class="sticker">🎈</div>
+                    <div class="sticker">🧸</div>
+                    <div class="sticker">🌟</div>
+                    <div class="sticker">🎯</div>
+                    <p style="width: 100%; text-align: center; color: #7b1fa2; margin-top: 10px;">
+                        Click stickers! It's fun! ✨
+                    </p>
+                </div>
+                
+                <p style="font-family: 'Indie Flower', cursive; font-size: 1.8rem; color: #ff4081; margin-top: 20px; padding: 15px; background: #ffeb3b; border-radius: 15px;">
+                    Your best buddy,
+                    <br>Always here for fun talks! 🎤
+                </p>
+            </div>
+            
+            <button class="restart-btn" id="restartBtn">
+                Play Again! 🔄
+            </button>
+        </div>
+    </section>
+
+    <!-- Audio Elements -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ========== SIMPLE MUSIC SYSTEM ==========
+        const audio = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        
+        audio.volume = 0.3;
+        
+        musicBtn.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play().catch(function(error) {
+                    // If autoplay is blocked, show alert
+                    alert("Click OK to allow music to play!");
+                    audio.play();
+                });
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                musicBtn.style.background = '#d81b60';
+            } else {
+                audio.pause();
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+                musicBtn.style.background = '#ff4081';
+            }
+        });
+        
+        // Try to play music automatically
+        setTimeout(function() {
+            audio.play().catch(function() {
+                // If autoplay fails, wait for user interaction
+                console.log("Music will play after button click");
+            });
+        }, 1000);
+       // ========== FLOATING STUFF ==========
+        function createFloatingStuff() {
+            const container = document.getElementById('floatingContainer');
+            const items = ['😊', '🎮', '🍦', '🎨', '🎈', '🧸', '🌟', '🎯', '🤗', '🎉'];
+            
+            for (let i = 0; i < 20; i++) {
+                const item = document.createElement('div');
+                item.className = 'float-item';
+                item.innerHTML = items[Math.floor(Math.random() * items.length)];
+                item.style.left = Math.random() * 100 + '%';
+                item.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                item.style.animationDelay = (Math.random() * 15) + 's';
+                item.style.opacity = Math.random() * 0.5 + 0.3;
+                container.appendChild(item);
+            }
+        }
+        
+        // ========== DRAWING CANVAS ==========
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        let currentColor = '#ff4081';
+        let brushSize = 8;
+        
+        // Set canvas size
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        // Clear canvas
+        ctx.fillStyle = '#fff9fb';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw welcome text
+        ctx.font = '24px "Indie Flower"';
+        ctx.fillStyle = '#ffccdc';
+        ctx.textAlign = 'center';
+        ctx.fillText('Draw something fun!', canvas.width/2, canvas.height/2);
+        
+        // Event listeners
+        canvas.addEventListener('mousedown', function(e) {
+            drawing = true;
+            draw(e);
+        });
+        
+        canvas.addEventListener('mouseup', function() {
+            drawing = false;
+            ctx.beginPath();
+        });
+        
+        canvas.addEventListener('mousemove', draw);
+        
+        function draw(e) {
+            if (!drawing) return;
+            
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = currentColor;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+        
+        // Drawing controls
+        document.querySelectorAll('.draw-btn[data-color]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentColor = this.getAttribute('data-color');
+            });
+        });
+        
+        document.getElementById('clearCanvas').addEventListener('click', function() {
+            ctx.fillStyle = '#fff9fb';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = '24px "Indie Flower"';
+            ctx.fillStyle = '#ffccdc';
+            ctx.textAlign = 'center';
+            ctx.fillText('Draw something fun!', canvas.width/2, canvas.height/2);
+        });
+        
+        document.getElementById('bigBrush').addEventListener('click', function() {
+            brushSize = Math.min(brushSize + 3, 20);
+        });
+        
+        document.getElementById('smallBrush').addEventListener('click', function() {
+            brushSize = Math.max(brushSize - 3, 2);
+        });
+        
+        // ========== MEMORY GAME ==========
+        const memoryCards = ['😊', '🎮', '🍦', '🎨', '🎈', '🧸', '🌟', '🎯'];
+        let gameCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        
+        function initMemoryGame() {
+            gameCards = [...memoryCards, ...memoryCards];
+            gameCards.sort(() => Math.random() - 0.5);
+            
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            
+            gameCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.dataset.index = index;
+                cardElement.dataset.value = card;
+                cardElement.textContent = '?';
+                cardElement.addEventListener('click', flipCard);
+                grid.appendChild(cardElement);
+            });
+            
+            flippedCards = [];
+            matchedPairs = 0;
+            document.getElementById('gameStatus').textContent = 'Find all matching pairs! 🎯';
+        }
+        
+        function flipCard() {
+            if (flippedCards.length >= 2 || this.classList.contains('flipped')) return;
+            
+            this.classList.add('flipped');
+            this.textContent = this.dataset.value;
+            flippedCards.push(this);
+            
+            if (flippedCards.length === 2) {
+                checkMatch();
+            }
+        }
+        
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.value === card2.dataset.value) {
+                matchedPairs++;
+                document.getElementById('gameStatus').textContent = `Matched! ${matchedPairs}/8`;
+                flippedCards = [];
+                
+                if (matchedPairs === 8) {
+                    document.getElementById('gameStatus').textContent = 'You won! 🎉';
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.textContent = '?';
+                    card2.textContent = '?';
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+        
+        document.getElementById('resetGame').addEventListener('click', initMemoryGame);
+        
+        // ========== FRIENDSHIP METER ==========
+        const slider = document.getElementById('friendshipSlider');
+        const meterFill = document.getElementById('meterFill');
+        const meterValue = document.getElementById('meterValue');
+        const friendshipMessage = document.getElementById('friendshipMessage');
+        
+        slider.addEventListener('input', function() {
+            const value = this.value;
+            meterFill.style.width = value + '%';
+            meterValue.textContent = value + '%';
+            
+            if (value < 30) {
+                friendshipMessage.textContent = "New buddies! 👋";
+            } else if (value < 60) {
+                friendshipMessage.textContent = "Good friends! 🤗";
+            } else if (value < 90) {
+                friendshipMessage.textContent = "Awesome buddies! 👫";
+            } else {
+                friendshipMessage.textContent = "Best Buddies Forever! 🥳";
+            }
+        });
+        
+        // Auto fill animation
+        setTimeout(() => {
+            let value = 0;
+            const interval = setInterval(() => {
+                value += 2;
+                if (value > 100) {
+                    clearInterval(interval);
+                    value = 100;
+                }
+                slider.value = value;
+                meterFill.style.width = value + '%';
+                meterValue.textContent = value + '%';
+                
+                if (value >= 90) {
+                    friendshipMessage.textContent = "Best Buddies Forever! 🥳";
+                }
+            }, 50);
+        }, 500);
+        
+        // ========== CAKE CUTTING ==========
+        const cakeKnife = document.getElementById('cakeKnife');
+        const flame = document.getElementById('flame');
+        let isDragging = false;
+        let cakeCut = false;
+        
+        cakeKnife.addEventListener('mousedown', function() {
+            isDragging = true;
+            cakeKnife.style.cursor = 'grabbing';
+        });
+        
+        document.addEventListener('mousemove', function(e) {
+            if (!isDragging || cakeCut) return;
+            
+            const container = document.querySelector('.cake-container');
+            const rect = container.getBoundingClientRect();
+            
+            let x = e.clientX - rect.left - 100;
+            let y = e.clientY - rect.top - 10;
+            
+            // Limit movement to container
+            x = Math.max(-50, Math.min(x, 150));
+            y = Math.max(-50, Math.min(y, 150));
+            
+            cakeKnife.style.transform = `translate(${x}px, ${y}px) rotate(-45deg)`;
+            
+            // Check if cutting the cake (simple collision detection)
+            if (x > 50 && x < 100 && y > 50 && y < 100) {
+                cutCake();
+            }
+        });
+        
+        document.addEventListener('mouseup', function() {
+            isDragging = false;
+            cakeKnife.style.cursor = 'grab';
+        });
+        
+        function cutCake() {
+            if (cakeCut) return;
+            
+            cakeCut = true;
+            document.getElementById('cakeCutLine').style.display = 'block';
+            flame.style.opacity = '0';
+            
+            // Show celebration
+            setTimeout(() => {
+                alert("🎉 Yay! Cake cut! 2026 will be awesome! 🎉");
+            }, 500);
+        }
+        
+        // ========== STICKER INTERACTION ==========
+        document.querySelectorAll('.sticker').forEach(sticker => {
+            sticker.addEventListener('click', function() {
+                this.style.transform = 'scale(1.3) rotate(15deg)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1) rotate(0deg)';
+                }, 300);
+            });
+        });
+        
+        // ========== PAGE NAVIGATION ==========
+        let currentPage = 1;
+        
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > 6) return;
+            
+            // Hide current page
+            document.getElementById('page' + currentPage).classList.remove('active');
+            document.querySelectorAll('.dot')[currentPage - 1].classList.remove('active');
+            
+            // Show new page
+            currentPage = pageNum;
+            document.getElementById('page' + currentPage).classList.add('active');
+            document.querySelectorAll('.dot')[currentPage - 1].classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        function nextPage() {
+            goToPage(currentPage + 1);
+        }
+        
+        // Button events
+        document.getElementById('startBtn').addEventListener('click', () => goToPage(2));
+        document.getElementById('nextBtn2').addEventListener('click', () => goToPage(3));
+        document.getElementById('nextBtn3').addEventListener('click', () => goToPage(4));
+        document.getElementById('nextBtn4').addEventListener('click', () => goToPage(5));
+        document.getElementById('nextBtn5').addEventListener('click', () => goToPage(6));
+        document.getElementById('restartBtn').addEventListener('click', () => goToPage(1));
+        
+        // Dot navigation
+        document.querySelectorAll('.dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => goToPage(index + 1));
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') goToPage(currentPage - 1);
+        });
+        
+        // ========== INITIALIZE EVERYTHING ==========
+        window.addEventListener('load', function() {
+            createFloatingStuff();
+            initMemoryGame();
+            goToPage(1);
+            
+            // Make flame flicker
+            setInterval(() => {
+                const flame = document.getElementById('flame');
+                if (flame) {
+                    const size = 0.8 + Math.random() * 0.4;
+                    flame.style.transform = `translateX(-50%) scale(${size})`;
+                }
+            }, 300);
+        });
+    </script>
+</body>
+</html>
